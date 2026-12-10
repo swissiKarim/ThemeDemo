@@ -10,6 +10,7 @@ components:
   - npm run build
   - npm run lint
   - npm test
+  - npm install
   verifySlots:
     build:
       command: npm run build
