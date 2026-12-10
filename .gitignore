@@ -8,6 +8,8 @@ junit.xml
 .env.*
 *.log
 .DS_Store
+.vscode/
+.idea/
 *.db
 *.db-shm
 *.db-wal
