@@ -1,5 +1,5 @@
 schemaVersion: 4
-rationale: 'greenfield: derived from requirement (deterministic)'
+rationale: React/Vite/TypeScript ThemeDemo app with UI scenario service
 components:
 - name: app
   path: .
@@ -20,17 +20,19 @@ components:
     test:
       command: npm test
       source: platform_default
-  artifacts_ignore: []
+  artifacts_ignore:
+  - node_modules/
+  - dist/
 definition_of_done:
 - npm run build läuft ohne Fehler
 - npm run lint läuft ohne Fehler
 - npm test läuft ohne Fehler
-- GET / antwortet auf Port 5173 (Dienst web)
+- GET /dashboard antwortet auf Port 5173 (Dienst web)
 network:
   needs: []
 services:
 - name: web
-  start: npm run dev
+  start: bash scripts/start-web.sh
   port: 5173
   health:
     http: /
