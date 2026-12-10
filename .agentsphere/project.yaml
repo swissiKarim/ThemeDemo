@@ -10,7 +10,9 @@ components:
   - npm run build
   - npm run lint
   - npm test
-  - npm install
+  - bash scripts/verify.sh build
+  - bash scripts/verify.sh lint
+  - bash scripts/verify.sh test
   verifySlots:
     build:
       command: npm run build
@@ -25,9 +27,9 @@ components:
   - node_modules/
   - dist/
 definition_of_done:
-- npm run build läuft ohne Fehler
-- npm run lint läuft ohne Fehler
-- npm test läuft ohne Fehler
+- build läuft ohne Fehler
+- lint läuft ohne Fehler
+- test läuft ohne Fehler
 - GET /dashboard antwortet auf Port 5173 (Dienst web)
 network:
   needs: []
