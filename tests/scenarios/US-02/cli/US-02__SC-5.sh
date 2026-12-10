@@ -5,10 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/../../.."
 
 if [ "${AGENTFORGE_DEPS_INSTALLED:-}" != "1" ]; then
-  npm install
+  npm install >&2
 fi
 
-npm run build
+npm run build >&2
 EXIT_CODE=$?
 
 echo "{\"exit_code\": ${EXIT_CODE}}"
